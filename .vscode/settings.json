@@ -1,0 +1,4 @@
+{
+  // Column limit shared by clang-format (Google style) and gersemi (.gersemirc)
+  "editor.rulers": [80]
+}
