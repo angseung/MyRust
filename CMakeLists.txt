@@ -6,6 +6,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
+# MSVC: Rust staticlibs always link the release CRT (msvcrt), even in Debug.
+# Use the release DLL CRT (/MD) for every C++ target as well (including
+# GoogleTest); otherwise Debug builds fail with LNK4098 and unresolved debug
+# CRT symbols such as _CrtDbgReport and _calloc_dbg.
+set(CMAKE_MSVC_RUNTIME_LIBRARY MultiThreadedDLL)
+
 # ---- Rust crate integration (Corrosion) ----
 # Corrosion handles invoking cargo, build profile mapping, source change
 # detection, and linking the system libraries required by the Rust std.
